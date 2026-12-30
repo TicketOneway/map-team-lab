@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "SessionStart": [{
+      "hooks": [{
+        "type": "command",
+        "command": "node \"$(git rev-parse --show-toplevel)/tools/map-context.cjs\" --hook",
+        "timeout": 15,
+        "statusMessage": "MAP · 正在同步团队上下文"
+      }]
+    }]
+  }
+}
