@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [{
+      "hooks": [{
+        "type": "command",
+        "command": "node \"$(git rev-parse --show-toplevel)/tools/map-context.cjs\" --hook",
+        "commandWindows": "node -e \"require(require('path').join(require('child_process').execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim(),'tools','map-context.cjs')).hook()\"",
+        "timeout": 15,
+        "additionalContextLimit": 6500,
+        "statusMessage": "MAP · 正在同步团队上下文"
+      }]
+    }]
+  }
+}
